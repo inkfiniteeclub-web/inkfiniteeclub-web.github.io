@@ -5,7 +5,7 @@ window.INK = {
   showSampleLabels: true,
 
   // Snow, lights and Christmas decorations. Change true to false after the season.
-  christmas: true,
+  christmas: false,
 
   // Falling snow. Change false to true to bring it back.
   snow: false,
