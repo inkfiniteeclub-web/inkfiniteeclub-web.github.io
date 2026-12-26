@@ -20,6 +20,7 @@
     }
     head.append(l);
   }
+  if (window.INK && window.INK.snow === false) { document.querySelectorAll('[data-snow]').forEach(b => b.remove()); return }
   const c = document.createElement('canvas'); c.id = 'snow'; c.setAttribute('aria-hidden', 'true'); document.body.append(c);
   const x = c.getContext('2d');
   let w, h, flakes = [], on = !calm.matches, raf = 0, last = 0;
