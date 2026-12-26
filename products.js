@@ -15,7 +15,6 @@ window.INK = {
   tees: [
     ['heart','Bow Heart','BOWS','Everyday',549,'White','#f5f5f5','#bf3462',1,3,1,0.674],
     ['krishna','Krishna','KRISHNA','Devotional',599,'White','#f5f5f5','#680210',1,3,.97,0.845],
-    ['saran','Saranam Ayyappa','SARANAM','Devotional',599,'Black','#141414','#dc9a2a',0,4,1,0.698],
     ['cat','No Worries Cat','NO WORRIES','Everyday',549,'Lilac','#b49ae0','#d6caf3',0,4,1,0.645],
     ['teddy','Just For You Teddy','TEDDY','Christmas',549,'White','#f5f5f5','#12605e',1,3,1,0.653],
     ['snow','Rockstar Snowman','ROCKSTAR','Christmas',549,'Black','#141414','#a7c6da',0,3,1,0.654]
