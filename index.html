@@ -184,11 +184,11 @@ const C=window.INK,P=C.tees.map(([id,n,w,c,p,cn,ch,bg,lt,ph,s,r])=>({id,n,w,c,p,
 const CO=[['Black','#161616','black'],['White','#f5f4f1','white'],['Cream','#e9e0cd','cream'],['Maroon','#6d1218','maroon'],['Navy','#1c2745','navy'],['Olive','#4b5136','olive'],['Melange grey','#a3a3a1','grey']];
 /* plain tees: one for each blank colour, price from products.js */
 const Q=CO.map(([n,h,k])=>({id:'plain-'+k,k,n:'Plain '+n,c:'Plain',cn:n,ch:h,p:C.plainTee,ph:3,plain:true})),ALL=P.concat(Q);
-const pic=(p,i)=>p.plain?`img/b-${p.k}-${'fbc'[i-1]}.webp?v=4`:`img/${p.id}-${i}.webp`;
+const pic=(p,i)=>p.plain?`img/b-${p.k}-${'fbc'[i-1]}.webp?v=5`:`img/${p.id}-${i}.webp`;
 const by=id=>ALL.find(p=>p.id===id),SZ=['S','M','L','XL','XXL','XXXL'],N=P.length,calm=matchMedia('(prefers-reduced-motion: reduce)');
 const load=k=>{try{const v=JSON.parse(localStorage.getItem(k)||'[]');return Array.isArray(v)?v:[]}catch(e){return[]}};
 /* sample tees from the earlier version no longer exist, so they leave saved carts */
-let cart=load('ic-cart').filter(c=>String(c.k).startsWith('custom-')||ALL.some(p=>String(c.k).startsWith(p.id+'-'))).map(c=>({...c,img:c.img||'img/b-black-f.webp?v=4'})),wish=load('ic-wish').filter(by),F='All',COL='All',SORT=0;
+let cart=load('ic-cart').filter(c=>String(c.k).startsWith('custom-')||ALL.some(p=>String(c.k).startsWith(p.id+'-'))).map(c=>({...c,img:c.img||'img/b-black-f.webp?v=5'})),wish=load('ic-wish').filter(by),F='All',COL='All',SORT=0;
 const save=()=>{try{localStorage.setItem('ic-cart',JSON.stringify(cart));localStorage.setItem('ic-wish',JSON.stringify(wish))}catch(e){}};
 const toast=m=>{const t=$('to');t.textContent=m;t.classList.add('on');clearTimeout(t.h);t.h=setTimeout(()=>t.classList.remove('on'),1900)};
 const add=i=>{const f=cart.find(c=>c.k===i.k);f?f.q++:cart.push({...i,q:1});save();bag()};
@@ -196,7 +196,7 @@ const addT=(p,s)=>{add({k:p.id+'-'+s,n:p.n,d:p.cn+', size '+s,p:p.p,img:pic(p,1)
 
 /* ---------- 3D slider ---------- */
 const st=$('st'),fr=$('front'),hdr=$('hdr');
-st.insertAdjacentHTML('afterbegin',P.map(p=>`<div class="wd" aria-hidden="true">${p.w}</div>`).join('')+P.map((p,i)=>`<button class="cd" data-i="${i}" tabindex="-1" aria-hidden="true"><img src="img/s-${p.id}.webp?v=4" alt="" draggable="false"></button>`).join(''));
+st.insertAdjacentHTML('afterbegin',P.map(p=>`<div class="wd" aria-hidden="true">${p.w}</div>`).join('')+P.map((p,i)=>`<button class="cd" data-i="${i}" tabindex="-1" aria-hidden="true"><img src="img/s-${p.id}.webp?v=5" alt="" draggable="false"></button>`).join(''));
 const WD=[...st.querySelectorAll('.wd')],CD=[...st.querySelectorAll('.cd')];
 let pos=0,to=0,v=0,act=-1,W=1,H=1,gap=1,mx=0,my=0,px=0,py=0,run=false,size='',drag=null,last=0,ww=[];
 const wrap=d=>((d+N/2)%N+N)%N-N/2;
@@ -267,7 +267,7 @@ $('cI').onclick=e=>{const b=e.target.closest('[data-q]');if(b){const c=cart[b.da
 const S={c:1,back:false,img:'',f:'',x:500,y:470,g:true},cost=()=>C.customTee+($('scale').value>100?C.largePrint:0)+($('cfit').value==='Oversized'?C.oversized:0);
 const draw=()=>{const [n,,k]=CO[S.c],w=$('scale').value*4,dk=![1,2,6].includes(S.c),t=$('txt').value.trim(),col=dk?'#fff':'#0d0d0d';
 const art=S.img?`<image href="${S.img}" x="${-w/2}" y="${-w/2}" width="${w}" height="${w}"/>`:t?'':`<use href="#mkk" x="${-w/2}" y="${-w*.213}" width="${w}" height="${w*.426}" color="${col}"/>`,fs=Math.min(w/4,w*1.45/Math.max(t.length,1));
-$('mk').innerHTML=`<image href="img/b-${k}-${S.back?'b':'f'}.webp?v=4" width="1000" height="1100"/><rect x="290" y="250" width="420" height="600" fill="none" stroke="${col}" stroke-dasharray="10 10" stroke-width="2" opacity="${S.g?.35:0}"/><g id="art" transform="translate(${S.x} ${S.y})"><rect x="${-w/2}" y="${-w/2}" width="${w}" height="${w}" fill="transparent"/>${art}${t?`<text y="${S.img?w/2+fs*.9:fs/3}" text-anchor="middle" style="font:italic 900 ${fs}px Montserrat,Arial" fill="${col}">${esc(t)}</text>`:''}</g>`;
+$('mk').innerHTML=`<image href="img/b-${k}-${S.back?'b':'f'}.webp?v=5" width="1000" height="1100"/><rect x="290" y="250" width="420" height="600" fill="none" stroke="${col}" stroke-dasharray="10 10" stroke-width="2" opacity="${S.g?.35:0}"/><g id="art" transform="translate(${S.x} ${S.y})"><rect x="${-w/2}" y="${-w/2}" width="${w}" height="${w}" fill="transparent"/>${art}${t?`<text y="${S.img?w/2+fs*.9:fs/3}" text-anchor="middle" style="font:italic 900 ${fs}px Montserrat,Arial" fill="${col}">${esc(t)}</text>`:''}</g>`;
 $('cn').textContent=n;$('cp').textContent=rs(cost());$('sF').setAttribute('aria-pressed',!S.back);$('sB').setAttribute('aria-pressed',S.back);
 $('sw').innerHTML=CO.map(([n,h],i)=>`<button data-i="${i}" style="background:${h}" aria-label="${n}" aria-pressed="${i===S.c}"></button>`).join('');sync()};
 const sync=()=>{$('hx').value=S.x;$('vy').value=S.y;$('gd').textContent=S.g?'Hide guide':'Show guide';
@@ -286,7 +286,7 @@ const mk=$('mk');let dr=null;const pt=e=>new DOMPoint(e.clientX,e.clientY).matri
 mk.addEventListener('pointerdown',e=>{if(!e.target.closest('#art'))return;const p=pt(e);dr=[p.x-S.x,p.y-S.y];mk.setPointerCapture(e.pointerId);e.preventDefault()});
 mk.addEventListener('pointermove',e=>{if(!dr)return;const p=pt(e);S.x=Math.max(340,Math.min(660,p.x-dr[0]));S.y=Math.max(300,Math.min(800,p.y-dr[1]));$('art').setAttribute('transform',`translate(${S.x} ${S.y})`)});
 ['pointerup','pointercancel'].forEach(x=>mk.addEventListener(x,()=>{dr=null;sync()}));
-$('cAdd').onclick=()=>{const t=$('txt').value.trim(),[n,,k]=CO[S.c];add({k:'custom-'+Date.now(),n:'Custom tee',d:[n,$('cfit').value,'size '+$('csz').value,(S.back?'back':'front')+' print',t&&'text: '+t,S.f&&'file: '+S.f].filter(Boolean).join(', '),p:cost(),img:`img/b-${k}-${S.back?'b':'f'}.webp?v=4`});$('cd').showModal()};draw();
+$('cAdd').onclick=()=>{const t=$('txt').value.trim(),[n,,k]=CO[S.c];add({k:'custom-'+Date.now(),n:'Custom tee',d:[n,$('cfit').value,'size '+$('csz').value,(S.back?'back':'front')+' print',t&&'text: '+t,S.f&&'file: '+S.f].filter(Boolean).join(', '),p:cost(),img:`img/b-${k}-${S.back?'b':'f'}.webp?v=5`});$('cd').showModal()};draw();
 
 /* ---------- bulk and help ---------- */
 
