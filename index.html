@@ -199,7 +199,7 @@ const addT=(p,s)=>{add({k:p.id+'-'+s,n:p.n,d:p.cn+', size '+s,p:p.p,img:pic(p,1)
 
 /* ---------- 3D slider ---------- */
 const st=$('st'),fr=$('front'),hdr=$('hdr');
-st.insertAdjacentHTML('afterbegin',P.map(p=>`<div class="wd" aria-hidden="true">${p.w}</div>`).join('')+P.map((p,i)=>`<button class="cd" data-i="${i}" tabindex="-1" aria-hidden="true"><img src="img/s-${p.id}.webp?v=8" alt="" draggable="false"></button>`).join(''));
+st.insertAdjacentHTML('afterbegin',P.map(p=>`<div class="wd" aria-hidden="true">${p.w}</div>`).join('')+P.map((p,i)=>`<button class="cd" data-i="${i}" tabindex="-1" aria-hidden="true"><img src="img/s-${p.id}.webp?v=9" alt="" draggable="false"></button>`).join(''));
 const WD=[...st.querySelectorAll('.wd')],CD=[...st.querySelectorAll('.cd')];
 let pos=0,to=0,v=0,act=-1,W=1,H=1,gap=1,mx=0,my=0,px=0,py=0,run=false,size='',drag=null,last=0,ww=[];
 const wrap=d=>((d+N/2)%N+N)%N-N/2;
